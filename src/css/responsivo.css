@@ -1,0 +1,350 @@
+/* ===== RESPONSIVIDADE PARA CELULAR, TABLET E DESKTOP ===== */
+
+/* ===== DESKTOP (1200px+) ===== */
+@media (min-width: 1200px) {
+  body {
+    height: 100vh;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 400px;
+  }
+
+  .informacao-principal {
+    font-size: 72px;
+  }
+
+  .informacao-principal h1 {
+    font-size: 20px;
+  }
+
+  .informacao-principal .condicao {
+    font-size: 22px;
+  }
+}
+
+/* ===== TABLET GRANDE (992px - 1199px) ===== */
+@media (max-width: 1199px) and (min-width: 992px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 30px 0;
+  }
+
+  .container {
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .informacao-principal {
+    font-size: 60px;
+    margin: 25px 0;
+  }
+
+  .informacao-principal h1 {
+    font-size: 18px;
+  }
+
+  .informacao-principal .condicao {
+    font-size: 20px;
+  }
+
+  .busca input {
+    font-size: 15px;
+  }
+
+  .informacao-secundaria {
+    padding: 20px 30px;
+    font-size: 15px;
+  }
+}
+
+/* ===== TABLET (768px - 991px) ===== */
+@media (max-width: 991px) and (min-width: 768px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 25px 0;
+  }
+
+  .container {
+    max-width: 350px;
+    margin: 0 auto;
+  }
+
+  .busca {
+    padding: 18px;
+    gap: 5px;
+  }
+
+  .busca input {
+    font-size: 14px;
+    padding: 9px;
+    width: 220px;
+  }
+
+  .busca .btn-busca {
+    padding: 6px 12px;
+  }
+
+  .busca .lupa {
+    width: 28px;
+    padding: 5px;
+  }
+
+  .informacao-principal {
+    margin: 25px 0;
+    font-size: 54px;
+  }
+
+  .informacao-principal h1 {
+    font-size: 16px;
+  }
+
+  #icone-condicao {
+    width: 64px;
+    height: 64px;
+  }
+
+  .informacao-principal .condicao {
+    font-size: 18px;
+    margin-top: 10px;
+  }
+
+  .informacao-secundaria {
+    padding: 18px 28px;
+    font-size: 14px;
+  }
+
+  .informacao-secundaria .humidade,
+  .informacao-secundaria .velocidade-do-vento {
+    padding: 9px 0;
+  }
+}
+
+/* ===== CELULAR GRANDE (481px - 767px) ===== */
+@media (max-width: 767px) and (min-width: 481px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 20px 0;
+  }
+
+  .container {
+    max-width: 90%;
+    margin: 20px auto;
+    border-radius: 12px;
+  }
+
+  .busca {
+    padding: 16px;
+    gap: 5px;
+  }
+
+  .busca input {
+    font-size: 13px;
+    padding: 8px 10px;
+    width: 200px;
+  }
+
+  .busca .btn-busca {
+    padding: 5px 10px;
+  }
+
+  .busca .lupa {
+    width: 26px;
+    padding: 5px;
+  }
+
+  .informacao-principal {
+    margin: 22px 0;
+    font-size: 48px;
+  }
+
+  .informacao-principal h1 {
+    font-size: 15px;
+  }
+
+  #icone-condicao {
+    width: 60px;
+    height: 60px;
+  }
+
+  .informacao-principal .condicao {
+    font-size: 17px;
+    margin-top: 8px;
+  }
+
+  .informacao-secundaria {
+    padding: 16px 24px;
+    font-size: 13px;
+  }
+
+  .informacao-secundaria .humidade,
+  .informacao-secundaria .velocidade-do-vento {
+    padding: 8px 0;
+  }
+}
+
+/* ===== CELULAR MÉDIO (361px - 480px) ===== */
+@media (max-width: 480px) and (min-width: 361px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 15px 0;
+  }
+
+  .container {
+    max-width: 95%;
+    margin: 15px auto;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.2) 0 5px 30px;
+  }
+
+  .busca {
+    padding: 15px;
+    gap: 5px;
+  }
+
+  .busca input {
+    font-size: 12px;
+    padding: 8px 10px;
+    width: 180px;
+  }
+
+  .busca .btn-busca {
+    padding: 5px 8px;
+  }
+
+  .busca .lupa {
+    width: 24px;
+    padding: 4px;
+  }
+
+  .informacao-principal {
+    margin: 20px 15px;
+    font-size: 42px;
+  }
+
+  .informacao-principal h1 {
+    font-size: 14px;
+  }
+
+  #icone-condicao {
+    width: 50px;
+    height: 50px;
+  }
+
+  .informacao-principal .condicao {
+    font-size: 16px;
+    margin-top: 10px;
+  }
+
+  .informacao-secundaria {
+    padding: 15px 20px;
+    font-size: 13px;
+  }
+
+  .informacao-secundaria .humidade,
+  .informacao-secundaria .velocidade-do-vento {
+    padding: 8px 0;
+    font-size: 12px;
+  }
+
+  .informacao-secundaria span:first-child {
+    font-weight: 600;
+  }
+}
+
+/* ===== CELULAR PEQUENO (até 360px) ===== */
+@media (max-width: 360px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 10px 0;
+  }
+
+  .container {
+    max-width: 96%;
+    margin: 10px auto;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.2) 0 5px 25px;
+  }
+
+  .busca {
+    padding: 12px;
+    gap: 3px;
+  }
+
+  .busca input {
+    font-size: 11px;
+    padding: 7px 8px;
+    max-width: 150px;
+  }
+
+  .busca .btn-busca {
+    padding: 4px 6px;
+  }
+
+  .busca .lupa {
+    width: 22px;
+    padding: 3px;
+  }
+
+  .informacao-principal {
+    margin: 15px 10px;
+    font-size: 36px;
+  }
+
+  .informacao-principal h1 {
+    font-size: 12px;
+  }
+
+  #icone-condicao {
+    width: 45px;
+    height: 45px;
+  }
+
+  .informacao-principal .condicao {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .informacao-secundaria {
+    padding: 12px 15px;
+    font-size: 12px;
+  }
+
+  .informacao-secundaria .humidade,
+  .informacao-secundaria .velocidade-do-vento {
+    padding: 6px 0;
+    font-size: 11px;
+  }
+
+  .informacao-secundaria span {
+    font-weight: 500;
+  }
+}
+
+/* ===== ORIENTAÇÃO LANDSCAPE (qualquer tamanho) ===== */
+@media (orientation: landscape) and (max-height: 500px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 10px 0;
+  }
+
+  .container {
+    max-width: 90%;
+    margin: 10px auto;
+  }
+
+  .informacao-principal {
+    margin: 10px 0;
+  }
+
+  .informacao-secundaria {
+    padding: 10px 20px;
+  }
+}

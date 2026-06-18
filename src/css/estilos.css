@@ -1,0 +1,419 @@
+body {
+  background-image: url("../imagens/background.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-color: #eeeeee;
+  font-family: "Red Hat Display", sans-serif;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  justify-content: center;
+}
+
+.container {
+  background-color: #1f2949;
+  color: #ffffff;
+  max-width: 330px;
+  text-align: center;
+  background-image: url("../imagens/background.png");
+  background-size: cover;
+  border-radius: 15px;
+  box-shadow: rgba(0, 0, 0, 0.1) 0 10px 50px;
+}
+
+.busca {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.busca input {
+  background-color: #0a1435;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.busca .btn-busca {
+  background-color: #0a1435;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  opacity: 0.8;
+}
+
+.busca .lupa {
+  width: 30px;
+  padding: 6px;
+  opacity: 0.8;
+}
+
+.informacao-principal {
+  margin: 30px;
+}
+
+.informacao-principal h1 {
+  font-size: 18px;
+}
+
+.informacao-principal {
+  font-size: 68px;
+  margin: 20px 0;
+}
+
+.informacao-principal .condicao {
+  font-size: 20px;
+}
+
+.informacao-secundaria {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 20px 30px;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+.informacao-secundaria .humidade,
+.informacao-secundaria .velocidade-do-vento {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+/* ===== ANIMAÇÕES E EFEITOS CLIMÁTICOS ===== */
+
+/* Animação de chuva */
+@keyframes chuva-cair {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Animação de neve */
+@keyframes neve-cair {
+  to {
+    transform: translateY(100vh) translateX(50px);
+    opacity: 0;
+  }
+}
+
+/* Animação de raio */
+@keyframes lampejo {
+  0%,
+  10%,
+  15%,
+  100% {
+    opacity: 0;
+  }
+  11%,
+  14% {
+    opacity: 1;
+  }
+}
+
+/* Animação de nuvens se movendo */
+@keyframes nuvem-movimento {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* ==== CLIMÁRIO ENSOLARADO ==== */
+body.clima-ensolarado {
+  background: linear-gradient(135deg, #87ceeb 0%, #e0f6ff 100%);
+  animation: none;
+}
+
+body.clima-ensolarado::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 20% 50%,
+    rgba(255, 223, 0, 0.1) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ==== CLIMA NUBLADO ==== */
+body.clima-nublado {
+  background: linear-gradient(135deg, #b0c4de 0%, #d3d3d3 100%);
+  animation: nuvem-movimento 20s linear infinite;
+  background-size: 200% 100%;
+}
+
+/* ==== CLIMA CHUVOSO ==== */
+body.clima-chuvoso {
+  background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+body.clima-chuvoso::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.3) 2px,
+      rgba(255, 255, 255, 0.3) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.2) 2px,
+      rgba(255, 255, 255, 0.2) 4px
+    );
+  background-size:
+    100% 10px,
+    120% 15px;
+  background-position:
+    0 0,
+    10px 5px;
+  animation: chuva-cair 0.5s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+}
+
+/* ==== CLIMA COM NEVE ==== */
+body.clima-neve {
+  background: linear-gradient(135deg, #e8f4f8 0%, #ffffff 100%);
+}
+
+body.clima-neve::before {
+  content: "";
+  position: fixed;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #eee, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 60px 70px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 50px 50px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 130px 80px, #eee, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 90px 10px, #fff, rgba(0, 0, 0, 0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: neve-cair 10s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==== CLIMA TROVOADA ==== */
+body.clima-trovoada {
+  background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+  position: relative;
+}
+
+body.clima-trovoada::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(100, 149, 237, 0.1);
+  animation: lampejo 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.clima-trovoada::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.3) 2px,
+      rgba(255, 255, 255, 0.3) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.2) 2px,
+      rgba(255, 255, 255, 0.2) 4px
+    );
+  background-size:
+    100% 10px,
+    120% 15px;
+  background-position:
+    0 0,
+    10px 5px;
+  animation: chuva-cair 0.3s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==== PADRÃO: Sem clima definido ==== */
+body {
+  transition: background 0.5s ease-in-out;
+}
+
+/* ===== RESPONSIVIDADE PARA CELULAR ===== */
+
+/* Tablets (768px e abaixo) */
+@media (max-width: 768px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 20px 0;
+  }
+
+  .container {
+    max-width: 90%;
+    margin: 20px auto;
+  }
+
+  .informacao-principal h1 {
+    font-size: 16px;
+  }
+
+  .informacao-principal {
+    font-size: 48px;
+    margin: 20px 0;
+  }
+
+  .informacao-principal .condicao {
+    font-size: 18px;
+  }
+
+  .busca input {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .informacao-secundaria {
+    padding: 15px 20px;
+  }
+}
+
+/* Celulares pequenos (480px e abaixo) */
+@media (max-width: 480px) {
+  body {
+    padding: 10px 0;
+  }
+
+  .container {
+    max-width: 95%;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.2) 0 5px 30px;
+  }
+
+  .busca {
+    padding: 15px;
+    gap: 3px;
+  }
+
+  .busca input {
+    font-size: 12px;
+    padding: 8px 10px;
+    max-width: 200px;
+  }
+
+  .busca .btn-busca {
+    padding: 5px 8px;
+  }
+
+  .busca .lupa {
+    width: 24px;
+    padding: 4px;
+  }
+
+  .informacao-principal {
+    margin: 20px 15px;
+  }
+
+  .informacao-principal h1 {
+    font-size: 14px;
+  }
+
+  .informacao-principal {
+    font-size: 42px;
+    margin: 15px 0;
+  }
+
+  #icone-condicao {
+    width: 50px;
+    height: 50px;
+  }
+
+  .informacao-principal .condicao {
+    font-size: 16px;
+    margin-top: 10px;
+  }
+
+  .informacao-secundaria {
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .informacao-secundaria .humidade,
+  .informacao-secundaria .velocidade-do-vento {
+    padding: 8px 0;
+    font-size: 13px;
+  }
+
+  .informacao-secundaria span:first-child {
+    font-weight: 600;
+  }
+}
+
+/* Celulares extra pequenos (360px e abaixo) */
+@media (max-width: 360px) {
+  .busca input {
+    max-width: 150px;
+    font-size: 11px;
+  }
+
+  .informacao-principal {
+    font-size: 36px;
+    margin: 15px 10px;
+  }
+
+  .informacao-principal h1 {
+    font-size: 12px;
+  }
+
+  .informacao-secundaria {
+    padding: 12px;
+    font-size: 12px;
+  }
+}
